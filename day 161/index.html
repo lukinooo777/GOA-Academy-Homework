@@ -1,0 +1,124 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>setInterval Tasks</title>
+</head>
+<body>
+
+    <h2>1. Countdown</h2>
+    <p id="countdown">10</p>
+
+    <h2>2. Current Time</h2>
+    <p id="clock"></p>
+
+    <h2>3. Colors</h2>
+    <p id="colors"></p>
+
+    <h2>4. Text</h2>
+    <p id="message"></p>
+
+    <h2>5. Working Hours</h2>
+    <p id="working"></p>
+
+
+    <script>
+
+        // 1) Countdown
+
+        let number = 10;
+
+        const countdownTimer = setInterval(function() {
+            document.getElementById("countdown").innerText = number;
+
+            number--;
+
+            if (number < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById("countdown").innerText = "Time is up!";
+            }
+        }, 1000);
+
+
+        // 2) Current Time
+
+        const clockTimer = setInterval(function() {
+            const date = new Date();
+
+            let hours = date.getHours();
+            let minutes = date.getMinutes();
+            let seconds = date.getSeconds();
+
+            hours = String(hours).padStart(2, "0");
+            minutes = String(minutes).padStart(2, "0");
+            seconds = String(seconds).padStart(2, "0");
+
+            document.getElementById("clock").innerText =
+                `${hours}:${minutes}:${seconds}`;
+
+        }, 1000);
+
+
+        // 3) Change Colors
+
+        const colors = ["red", "blue", "green", "yellow", "purple"];
+
+        let index = 0;
+
+        const colorTimer = setInterval(function() {
+            document.body.style.backgroundColor = colors[index];
+
+            document.getElementById("colors").innerText = colors[index];
+
+            index++;
+
+            if (index === colors.length) {
+                clearInterval(colorTimer);
+            }
+        }, 1500);
+
+
+        // 4) Show Text Letter by Letter
+
+        const message = "JavaScript is cool!";
+
+        let messageIndex = 0;
+
+        const messageTimer = setInterval(function() {
+            document.getElementById("message").innerText =
+                message.slice(0, messageIndex + 1);
+
+            messageIndex++;
+
+            if (messageIndex === message.length) {
+                clearInterval(messageTimer);
+            }
+        }, 500);
+
+
+        // 5) Working Hours
+
+        const workingTimer = setInterval(function() {
+            const date = new Date();
+            const hour = date.getHours();
+
+            if (hour >= 9 && hour <= 18) {
+                document.getElementById("working").innerText =
+                    "The site is active";
+            }
+
+            if (hour > 18) {
+                document.getElementById("working").innerText =
+                    "The working hours are over on this site.";
+
+                clearInterval(workingTimer);
+            }
+
+        }, 3000);
+
+    </script>
+
+</body>
+</html>
+```
